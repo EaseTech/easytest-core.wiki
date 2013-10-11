@@ -1,10 +1,10 @@
 Lets get up and running quickly with EasyTest Core module.
 These are the steps you need to follow:
-#### Step 1 : Have EasyTest dependency in you pom file
+#### Step 1 : Have the latest EasyTest dependency in you pom file
     <dependency>
      <groupId>org.easetech</groupId>
      <artifactId>easytest-core</artifactId>
-     <version>1.1</version>
+     <version>1.2.5</version>
     </dependency>`
 
 
