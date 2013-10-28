@@ -12,8 +12,12 @@ These are the steps you need to follow:
     
     @RunWith(DataDrivenTestRunner.class)
     @DataLoader(filePaths = { "org/example/data/testExcelData.xls" })
+    @Format(date='dd/MM/yyyy')
+    @Report
+    @Parallel(threads=5)
     public class TestExcelDataLoader{
     
+      @Duration(timeInMillis=1000)
       private ItemService itemService = new RealItemService();
 
     @Test
@@ -24,6 +28,33 @@ These are the steps you need to follow:
         System.out.println("LibraryId is :" + libraryId + " and Item Id is :" + itemId);
     }
 
+Alternatively, you can use TestPolicy annotation at the class level to move all the annotations to a separate reusable 
+Test Policy class. Here is an example.
+
+    @RunWith(DataDrivenTestRunner.class)
+    @TestPolicy(TestExcelDataPolicy.class)
+    public class TestExcelDataLoader{
+    
+      @Duration(timeInMillis=1000)
+      private ItemService itemService = new RealItemService();
+
+    @Test
+    public void getExcelTestData(@Param(name="libraryId")
+    Float libraryId, @Param(name="itemId")
+    Float itemId) {
+        System.out.print("Executing getExcelTestData :");
+        System.out.println("LibraryId is :" + libraryId + " and Item Id is :" + itemId);
+    }
+
+And TestExcelDataPolicy class is defined as this :
+
+     @DataLoader(filePaths = { "org/example/data/testExcelData.xls" })
+     @Format(date='dd/MM/yyyy')
+     @Report
+     @Parallel(threads=5)
+     public class TestExcelDataPolicy {
+         
+     } 
 #### Step 3: Create you test data file(for above example it would be an excel file with name testExcelData.xls)
 The first column of first row indicates the name of the test method for which the data needs to be supplied. 2nd and third column of the 1st row represents the name of the input parameters to the test.
 Row 2 and 3 represents the actual test data.
@@ -74,5 +105,4 @@ Note we have added two things to the above tests:
     }
 
 Note also that we are using standard Javax annotation @Inject for injecting the Test Bean. EasyTest supports @Inject for injection by Type, @Named along with @Inject for injection by Name. Besides this EasyTest also supports injection by field name. EasyTest also has its own @Provided annotation in cases when the user doesnt or cant use the Javax annotations.
-
 
