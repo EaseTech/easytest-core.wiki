@@ -4,7 +4,7 @@ These are the steps you need to follow:
     <dependency>
      <groupId>org.easetech</groupId>
      <artifactId>easytest-core</artifactId>
-     <version>1.2.7</version>
+     <version>1.3.1</version>
     </dependency>`
 
 
