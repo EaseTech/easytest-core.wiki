@@ -27,7 +27,6 @@ import org.junit.runner.RunWith;
  public class TestClass{
      @Test
      public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
-      
-     }
+           }
  }
 `
