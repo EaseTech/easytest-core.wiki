@@ -14,18 +14,3 @@ This attribute specifies list of files representing the input test data for the 
 
 The following is a code listing which demonstrates how this attribute may be used:
 
-`
-package easytech.demo;
-import org.easetech.easytest.annotation.DataLoader;
-import org.easetech.easytest.annotation.Param;
-import org.easetech.easytest.runner.DataDrivenTestRunner;
-import org.junit.Test;
-import org.junit.runner.RunWith;
- @RunWith(DataDrivenTestRunner.class)
- @DataLoader(filePaths={"testData.csv"})
- public class TestClass{
-     @Test
-     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
-           }
- }
-`
