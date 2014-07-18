@@ -9,4 +9,25 @@ EasyTest provides its users with the facility to do Data Driven Testing in Java 
 4. writeData - Boolean identifying whether the data should be written back to the file or not. Default behavior is that the data will be written back to the file.
 5. appendData - Boolean identifying whether data specified in two different files for the same method  should be appended or replaced. Default behavior is to replace the data present in one file from the other.  @return whether data should be appended or not
 
+## filePaths
+This attribute specifies list of files representing the input test data for the given test method. Multiple files may be specified here.
 
+The following is a code listing which demonstrates how this attribute may be used:
+
+`package easytech.demo;
+
+import org.easetech.easytest.annotation.DataLoader;
+import org.easetech.easytest.annotation.Param;
+import org.easetech.easytest.runner.DataDrivenTestRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+ @RunWith(DataDrivenTestRunner.class)
+ @DataLoader(filePaths={"testData.csv"})
+ public class TestClass{
+
+     @Test
+     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+      
+     }
+ }`
