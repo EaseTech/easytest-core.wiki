@@ -1,5 +1,5 @@
 # Introduction
-EasyTest provides its users with the facility to do Data Driven Testing in Java and uses JUnit classes behind the scene to achieve its objective. One major annotation in EasyTest is the DataLoader annotation. This is a class/method level annotation that can be used to tell the EasyTest framework how and from where to load the test data. 
+EasyTest provides its users with the facility to do Data Driven Testing in Java and uses JUnit classes behind the scene to achieve its objective. One major annotation in EasyTest is the [DataLoader](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html)annotation. This is a class/method level annotation that can be used to tell the EasyTest framework how and from where to load the test data. 
 
 # Dataloader attributes
 
@@ -39,9 +39,9 @@ The following is a code listing which demonstrates how this attribute may be use
 		 }
 `
 
-### Code Walkthrough
+### Code Description
 1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV file. In this example the “testData.csv” file is used, but an excel/xml file may also be used. 
-1. A method called simpleTestMethod is defined. This method will be invoked with the data specified in the input CSV file. So this method will be executed as many times as there are records in the input file.
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called  name , age , expectedOutput which will be obtained from the input CSV file.
 
 ### Input CSV file
 
