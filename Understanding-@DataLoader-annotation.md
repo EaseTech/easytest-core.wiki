@@ -37,11 +37,11 @@ The following is a code listing which demonstrates how this attribute may be use
 		 }
 `
 
-## Code Walkthrough
+### Code Walkthrough
 1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV file. In this example the “testData.csv” file is used, but an excel/xml file may also be used. 
 1. A method called simpleTestMethod is defined. This method will be invoked with the data specified in the input CSV file. So this method will be executed as many times as there are records in the input file.
 
-## Input CSV file
+### Input CSV file
 
 The following is the input CSV file used in this example:
 `	simplTestMethod,name,age,expectedOutput
