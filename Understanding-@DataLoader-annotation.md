@@ -9,6 +9,8 @@ EasyTest provides its users with the facility to do Data Driven Testing in Java 
 4. writeData - Boolean identifying whether the data should be written back to the file or not. Default behavior is that the data will be written back to the file.
 5. appendData - Boolean identifying whether data specified in two different files for the same method  should be appended or replaced. Default behavior is to replace the data present in one file from the other.  @return whether data should be appended or not
 
+The subsequent sections explain each attribute in detail.
+
 ## filePaths
 This attribute specifies list of files representing the input test data for the given test method. Multiple files may be specified here.
 
@@ -48,3 +50,8 @@ The following is the input CSV file used in this example:
                                ,Ravi,32,1
                                ,Christiaan,29,2
                                ,Anuj,31,0`
+
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that will be used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The next columns define the actual data associated with the test method and for each parameter.
+
+### Output
+, the test method : simpleTestMethod will be executed 3 times with 3 sets of data defined in each column of the CSV file. 
