@@ -14,7 +14,7 @@ This attribute specifies list of files representing the input test data for the 
 
 The following is a code listing which demonstrates how this attribute may be used:
 `
-	package easytech.demo;
+package easytech.demo;
 	
 	import org.easetech.easytest.annotation.DataLoader;
 	import org.easetech.easytest.annotation.Param;
@@ -36,4 +36,3 @@ The following is a code listing which demonstrates how this attribute may be use
 	     }
 	 }	
 `
-
