@@ -22,14 +22,18 @@ The following is a code listing which demonstrates how this attribute may be use
 	import org.junit.Test;
 	import org.junit.runner.RunWith;
 	
+	
+	
 	 @RunWith(DataDrivenTestRunner.class)
 	 @DataLoader(filePaths={"testData.csv"})
-	 public class TestClass{
+	 public class DataLoadderFilePathsDemo{
+		 
+		 private Businesslogic businessLogic = new Businesslogic();
 	
 	     @Test
 	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
-	      
+	    	 businessLogic.saveData(name, age, expectedOutput);
 	     }
-	 }
+	 }	
 `
 
