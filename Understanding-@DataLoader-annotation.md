@@ -33,7 +33,7 @@ This attribute accepts a String[] i.e. a String array of filenames.
 **Default value**
 ***
 
-Default value is an empty array
+Default value is an empty array. However it is necessary to specify a value here, otherwise an exception will occur.
 
 
 ### Sample Usage
@@ -64,8 +64,8 @@ The following is a code listing which demonstrates how this attribute may be use
 `
 
 ### Code Description
-1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV file. In this example the “testData.csv” file is used, but an excel/xml file may also be used. 
-1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called  name , age , expectedOutput which will be obtained from the input CSV file.
+1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used with a value of “testData.csv”. This indicates that the input data for testing should be used from this file. In this example a csv file is used, but an excel/xml file may also be used. 
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called  name , age , expectedOutput. The values for these parameters will be obtained from the input CSV file.
 
 ### Input CSV file
 
@@ -75,7 +75,7 @@ The following is the input CSV file used in this example:
                                ,Christiaan,29,2
                                ,Anuj,31,0`
 
-The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that will be used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The next columns define the actual data associated with the test method and for each parameter.
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
 ### Output
-, the test method : simpleTestMethod will be executed 3 times with 3 sets of data defined in each column of the CSV file. 
+When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. So in this case since there are 3 records in the input file, the test will be run 3 times.
