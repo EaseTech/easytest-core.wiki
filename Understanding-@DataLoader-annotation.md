@@ -3,6 +3,8 @@ EasyTest provides its users with the facility to do Data Driven Testing in Java 
 
 # Dataloader attributes
 
+Following is the list of attributes of the Dataloader annotation:
+
 1. filePaths – This attribute specifies list of files representing the input test data for the given test method.
 2. loaderType - The type of file that contains the data.
 3. Loader - The custom Loader class that will be used by EasyTest to load the test data
@@ -12,7 +14,19 @@ EasyTest provides its users with the facility to do Data Driven Testing in Java 
 The subsequent sections explain each attribute in detail.
 
 ## filePaths
-This attribute specifies list of files representing the input test data for the given test method. Multiple files may be specified here.
+
+**Attribute Description**
+Filepaths attribute specifies the list of files containing the input test data for the given test method. Multiple files may be specified here.
+
+**Javadoc**
+Java documentation for the filePaths attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#filePaths()).
+
+**Attribute Input**
+This attribute accepts a String[] of filenames.
+
+**Default value**
+Default value is an empty array
+
 
 ### Sample Usage
 
