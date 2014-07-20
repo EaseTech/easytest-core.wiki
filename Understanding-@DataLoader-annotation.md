@@ -1,5 +1,5 @@
 # Introduction
-EasyTest provides its users with the facility to do Data Driven Testing in Java and uses JUnit classes behind the scene to achieve its objective. One major annotation in EasyTest is the [DataLoader](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html)annotation. This is a class/method level annotation that can be used to tell the EasyTest framework how and from where to load the test data. 
+EasyTest provides its users with the facility to do Data Driven Testing in Java and uses JUnit classes behind the scene to achieve its objective. One major annotation in EasyTest is the [DataLoader](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html)annotation. This is a class/method level annotation that can be used to tell the EasyTest framework how and from where to load the test data. This page describes this annotation in detail and explains with code samples how each of its attributes can be used.
 
 # Dataloader attributes
 
