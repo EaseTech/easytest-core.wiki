@@ -94,26 +94,64 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 **Attribute Description**
 
 ***
+LoaderType  attribute specifies the type of file that will have the input data. This annotation is not really required as EasyTest can look up the file extension to figure out the file type.   LoaderType is present merely to give hint to EasyTest. It is also used to specify that the loader is Custom and not a standard loader.
 **Javadoc**
 ***
 
-Java documentation for the filePaths attribute can be found [here]
+Java documentation for the loaderType attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loaderType()).
 
 **Attribute Input**
 ***
 
+The input to this attribute is an enum constant of type  [LoaderType](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loaderType())
+
+So briefly, this attribute can have the following values:
+1. LoaderType.CSV - Identifies that the type of file is a framework based CSV file.
+1. LoaderType.CUSTOM - Identifies that the type of file is a user defined custom type.
+1. LoaderType.EXCEL - Identifies that the type of file is a framework based EXCEL file.
+1. LoaderType.NONE - Identifies that the user has not specified any specific loader type.
+1. LoaderType.XML - Identifies that the type of file is a framework based XML file.
 
 
 **Default value**
 ***
 
+The default value for this attribute is [LoaderType.NONE](http://easetech.github.io/easytest-core/org/easetech/easytest/loader/LoaderType.html#NONE)
+Note that this is an optional attribute. 
 
 
 ### Sample Usage
+`
+	package easytech.demo;
+	
+	
+	
+	import org.easetech.easytest.annotation.DataLoader;
+	import org.easetech.easytest.annotation.Param;
+	import org.easetech.easytest.loader.LoaderType;
+	import org.easetech.easytest.runner.DataDrivenTestRunner;
+	import org.junit.Test;
+	import org.junit.runner.RunWith;
+	
+	
+	
+	 @RunWith(DataDrivenTestRunner.class)
+	 @DataLoader(filePaths={"testData.csv"},loaderType=LoaderType.CSV)
+	 public class DataLoaderLoaderTypeDemo{
+		 
+		 private Businesslogic businessLogic = new Businesslogic();
+	
+	     @Test
+	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+	    	 businessLogic.saveData(name, age, expectedOutput);
+	     }
+	 }
+`
 
 **Code Description**
 
 ***
+
 
 
 **Input CSV file**
@@ -236,9 +274,6 @@ Java documentation for the filePaths attribute can be found [here]
 **Output**
 
 ***
-
-
-
 
 
 
