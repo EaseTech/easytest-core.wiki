@@ -109,9 +109,13 @@ The input to this attribute is an enum constant of type  [LoaderType](http://eas
 
 So briefly, this attribute can have the following values:
 1. LoaderType.CSV - Identifies that the type of file is a framework based CSV file.
+
 1. LoaderType.CUSTOM - Identifies that the type of file is a user defined custom type.
+
 1. LoaderType.EXCEL - Identifies that the type of file is a framework based EXCEL file.
+
 1. LoaderType.NONE - Identifies that the user has not specified any specific loader type.
+
 1. LoaderType.XML - Identifies that the type of file is a framework based XML file.
 
 
