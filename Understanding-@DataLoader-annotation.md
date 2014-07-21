@@ -63,11 +63,17 @@ The following is a code listing which demonstrates how this attribute may be use
 		 }
 `
 
-### Code Description
+**Code Description**
+
+***
+
 1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used with a value of “testData.csv”. This indicates that the input data for testing should be used from this file. In this example a csv file is used, but an excel/xml file may also be used. 
 1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called  name , age , expectedOutput. The values for these parameters will be obtained from the input CSV file.
 
-### Input CSV file
+**Input CSV file**
+
+***
+
 
 The following is the input CSV file used in this example:
 `	simplTestMethod,name,age,expectedOutput
@@ -77,5 +83,8 @@ The following is the input CSV file used in this example:
 
 The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
-### Output
+**Output**
+
+***
+
 When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. So in this case since there are 3 records in the input file, the test will be run 3 times.
