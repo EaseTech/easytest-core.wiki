@@ -113,6 +113,9 @@ Java documentation for the filePaths attribute can be found [here]
 
 **Code Description**
 
+***
+
+
 **Input CSV file**
 
 ***
@@ -122,6 +125,120 @@ Java documentation for the filePaths attribute can be found [here]
 **Output**
 
 ***
+
+## loader
+
+**Attribute Description**
+
+***
+**Javadoc**
+***
+
+Java documentation for the filePaths attribute can be found [here]
+
+**Attribute Input**
+***
+
+
+
+**Default value**
+***
+
+
+
+### Sample Usage
+
+**Code Description**
+
+***
+
+
+**Input CSV file**
+
+***
+
+***
+
+**Output**
+
+***
+
+## writeData
+
+**Attribute Description**
+
+***
+**Javadoc**
+***
+
+Java documentation for the filePaths attribute can be found [here]
+
+**Attribute Input**
+***
+
+
+
+**Default value**
+***
+
+
+
+### Sample Usage
+
+**Code Description**
+
+***
+
+
+**Input CSV file**
+
+***
+
+***
+
+**Output**
+
+***
+
+## appendData
+
+**Attribute Description**
+
+***
+**Javadoc**
+***
+
+Java documentation for the filePaths attribute can be found [here]
+
+**Attribute Input**
+***
+
+
+
+**Default value**
+***
+
+
+
+### Sample Usage
+
+**Code Description**
+
+***
+
+
+**Input CSV file**
+
+***
+
+***
+
+**Output**
+
+***
+
+
+
 
 
 
