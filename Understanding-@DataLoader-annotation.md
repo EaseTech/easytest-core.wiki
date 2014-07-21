@@ -88,3 +88,40 @@ The first column specifies the name of the method for which the test data is req
 ***
 
 When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. So in this case since there are 3 records in the input file, the test will be run 3 times.
+
+## loaderType
+
+**Attribute Description**
+
+***
+**Javadoc**
+***
+
+Java documentation for the filePaths attribute can be found [here]
+
+**Attribute Input**
+***
+
+
+
+**Default value**
+***
+
+
+
+### Sample Usage
+
+**Code Description**
+
+**Input CSV file**
+
+***
+
+***
+
+**Output**
+
+***
+
+
+
