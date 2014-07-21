@@ -96,6 +96,7 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 
 ***
 LoaderType  attribute specifies the type of file that will have the input data. This annotation is not really required as EasyTest can look up the file extension to figure out the file type.   LoaderType is present merely to give hint to EasyTest. It is also used to specify that the loader is Custom and not a standard loader.
+
 **Javadoc**
 ***
 
