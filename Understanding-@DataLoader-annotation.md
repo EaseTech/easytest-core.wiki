@@ -78,10 +78,13 @@ The following is a code listing which demonstrates how this attribute may be use
 
 
 The following is the input CSV file used in this example:
-`	simplTestMethod,name,age,expectedOutput
-                               ,Ravi,32,1
-                               ,Christiaan,29,2
-                               ,Anuj,31,0`
+
+`
+	simplTestMethod,name,age,expectedOutput
+                               	,Ravi,32,1
+                               	,Christiaan,29,2
+                               	,Anuj,31,0	
+`
 
 The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
@@ -168,12 +171,23 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 **Input CSV file**
 
 ***
+The following is the input CSV file used in this example:
+
+`
+	simplTestMethod,name,age,expectedOutput
+                               	,Ravi,32,1
+                               	,Christiaan,29,2
+                               	,Anuj,31,0
+`
 
 
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
 **Output**
 
 ***
+
+When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. So in this case since there are 3 records in the input file, the test will be run 3 times.
 
 ## loader
 
