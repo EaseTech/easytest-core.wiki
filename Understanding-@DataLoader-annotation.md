@@ -42,6 +42,7 @@ Default value is an empty array. However it is necessary to specify a value here
 The following is a code listing which demonstrates how this attribute may be used:
 
 `
+
 		package easytech.demo;
 		
 		import org.easetech.easytest.annotation.DataLoader;
@@ -123,15 +124,16 @@ So briefly, this attribute can have the following values:
 ***
 
 The default value for this attribute is [LoaderType.NONE](http://easetech.github.io/easytest-core/org/easetech/easytest/loader/LoaderType.html#NONE)
-Note that this is an optional attribute. 
+Note that this is an optional attribute, so NONE indicates that the user has not specified any loader type.
 
 
 ### Sample Usage
 `
+	
+	
+	
 	package easytech.demo;
-	
-	
-	
+
 	import org.easetech.easytest.annotation.DataLoader;
 	import org.easetech.easytest.annotation.Param;
 	import org.easetech.easytest.loader.LoaderType;
@@ -157,14 +159,17 @@ Note that this is an optional attribute.
 **Code Description**
 
 ***
-
+1. The DataLoaderLoaderTypeDemo class is annotated with the DataLoader annotation.
+1. The filePaths attribute is used to specify the path of the input CSV file. 
+1. The loaderType attribute is specified with value as LoaderType.CSV. This indicates that the input file is a csv file.  
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file.
 
 
 **Input CSV file**
 
 ***
 
-***
+
 
 **Output**
 
@@ -280,6 +285,3 @@ Java documentation for the filePaths attribute can be found [here]
 **Output**
 
 ***
-
-
-
