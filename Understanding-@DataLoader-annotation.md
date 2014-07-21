@@ -20,6 +20,7 @@ The subsequent sections explain each attribute in detail.
 
 Filepaths attribute specifies the list of files containing the input test data for the given test method. Multiple files may be specified here. Note that currently EasyTest supports files of type CSV, EXCEL and XML. if users wish to load data from some other filetype, they can do so by specifying a custom loader. More details about this are specified in the description of the loader attribute below.
 
+
 **Javadoc**
 ***
 
