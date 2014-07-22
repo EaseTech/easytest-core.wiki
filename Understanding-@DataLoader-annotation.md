@@ -230,38 +230,101 @@ Java documentation for the filePaths attribute can be found [here]
 
 **Attribute Description**
 
+This is a Boolean attribute identifying whether the data should be written back to the input file or not. Default value is true indicating that the data will be written back to the file.  Note that data will be written back to the file only if the test method returns something. In case the test method returns void, then even though this attribute is set to true, nothing will be written back to the file.
+In case we do not need the data to be written back to the file, we need to set this flag to false.
+
+
 ***
 **Javadoc**
 ***
 
-Java documentation for the filePaths attribute can be found [here]
+The Javadoc for this attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#writeData())
+
 
 **Attribute Input**
 ***
-
+This attribute accepts a boolean value.
 
 
 **Default value**
 ***
 
+The default value of this attribute is true.
 
 
 ### Sample Usage
 
+The following is a code listing which demonstrates how this attribute may be used:
+`
+
+	package easytech.demo;
+	
+	import org.easetech.easytest.annotation.DataLoader;
+	import org.easetech.easytest.annotation.Param;
+	import org.easetech.easytest.runner.DataDrivenTestRunner;
+	import org.junit.Test;
+	import org.junit.runner.RunWith;
+	
+	
+	
+	 @RunWith(DataDrivenTestRunner.class)
+	 @DataLoader(filePaths={"testData.csv"})
+	 public class DataLoaderWriteDataDemo{
+		 
+			
+	     @Test
+	     public int simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+	    	 return 5;
+	     }
+	 }
+`
+
 **Code Description**
 
 ***
+
+1. The DataLoaderWriteDataDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV file. 
+1. Note that the writeData attribute is not really specified, since it defaults to true. So by default data will be written back to the input file. If we do not want this data to be written to the input file, we need to set this attribute to false as follows:
+`
+	@DataLoader(filePaths={"testData.csv"},writeData=false)
+`
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5. This value which is returned by this method will be written back to the input CSV file once the test is executed.
 
 
 **Input CSV file**
 
 ***
 
-***
+The following is the input CSV file used in this example:
+
+
+	            simplTestMethod,name,age,expectedOutput
+                               	,Ravi,32,1
+                               	,Christiaan,29,2
+                               	,Anuj,31,0
+
+
+
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
 **Output**
 
 ***
+
+When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. Also, the input file will be modified as follows:
+
+`
+
+	simplTestMethod,name,age,expectedOutput,ActualResult,Duration(ms)
+	"",Ravi,32,1,5,1.0
+	"",Christiaan,29,2,5,0.0
+	"",Anuj,31,0,5,0.0
+
+`
+As can be seen, 2 additional columns are added to the input file:
+1. Actual result – which has the value returned by the simpleTestMethod
+1. Duration – This specifies the duration of each run of the simpleTestMethod
+
 
 ## appendData
 
