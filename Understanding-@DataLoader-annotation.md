@@ -249,7 +249,7 @@ This attribute accepts a boolean value.
 **Default value**
 ***
 
-The default value of this attribute is true.
+The default value of this attribute is true which indicates that the output of the test method should be written back to the input file.
 
 
 ### Sample Usage
@@ -334,20 +334,25 @@ As can be seen, 2 additional columns are added to the input file:
 
 **Attribute Description**
 
+This attribute specifies whether data specified in two different files for the same method should be appended or replaced.  If this flag is set to true, then data in the first file will be appended with the data in the second file before the test is run. So the test will be executed for both sets of data. Default  value of this flag is false which indicates that data should be replaced. So the data in the first file will be replaced by the data in the 2nd file before the test is run. So the test will be executed only for the data in the 2nd file. 
+
 ***
 **Javadoc**
 ***
 
-Java documentation for the filePaths attribute can be found [here]
+Java documentation for the appendData attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#appendData())
 
 **Attribute Input**
 ***
+
+This attribute accepts a boolean value
 
 
 
 **Default value**
 ***
 
+The default value of this attribute is false which indicates that data from the second file should not be appended to the data in the first file. Note that this attribute is optional.
 
 
 ### Sample Usage
@@ -356,12 +361,45 @@ Java documentation for the filePaths attribute can be found [here]
 
 ***
 
+`
+
+	package easytech.demo;
+	
+	
+	import org.easetech.easytest.annotation.DataLoader;
+	import org.easetech.easytest.annotation.Param;
+	import org.easetech.easytest.runner.DataDrivenTestRunner;
+	import org.junit.Test;
+	import org.junit.runner.RunWith;
+	
+	
+	
+	 @RunWith(DataDrivenTestRunner.class)
+	 @DataLoader(filePaths={"testData.csv","testData1.csv"},appendData=true)
+	 public class DataLoaderAppendDataDemo{
+		 
+		
+	     @Test
+	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+	    	 
+	     }
+	 }
+
+`
+
+**Code Description**
+
+***
+1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV files .In this case 2 files are specified, testData.csv and testData1.csv
+1. The appendData attribute is used and is set to a value of true in order to specify that the data from both the input files should be used.
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5.
+
 
 **Input CSV file**
 
 ***
 
-***
+
 
 **Output**
 
