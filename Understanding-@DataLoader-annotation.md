@@ -230,7 +230,7 @@ Java documentation for the filePaths attribute can be found [here]
 
 **Attribute Description**
 
-This is a Boolean attribute identifying whether the data should be written back to the input file or not. Default value is true indicating that the data will be written back to the file.  Note that data will be written back to the file only if the test method returns something. In case the test method returns void, then even though this attribute is set to true, nothing will be written back to the file.
+This is a Boolean attribute which specifies whether the data returned by a test method should be written back to the input file. It defaults to true indicating that the data should be written back to the file.  Note that data will be written back to the file only if the test method returns something. In case the test method returns void, then even though this attribute is set to true, nothing will be written back to the file.
 In case we do not need the data to be written back to the file, we need to set this flag to false.
 
 
