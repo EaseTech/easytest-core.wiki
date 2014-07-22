@@ -399,8 +399,34 @@ The default value of this attribute is false which indicates that data from the 
 
 ***
 
+This example uses 2 CSV files as input.
+
+testData.csv is as follows:
+
+`
+
+ 	simplTestMethod,name,age,expectedOutput
+                            	,Ravi,32,1
+                            	,Christiaan,29,2
+                            	,Anuj,31,0
+`
+
+
+testData1.csv is as follows:
+
+`
+
+ 	simplTestMethod,name,age,expectedOutput
+                            	,Ravi2,32,1
+                            	,Christiaan2,29,2
+                            	,Anuj2,31,0
+`
+
 
 
 **Output**
 
 ***
+
+Since appendData is set to true, data from both files will be used. So the test will be run 6 times, 3 times for the data in testData.csv file and 3 times for the data in testData1.csv file.
+Note, in case we do not want data from both files to be used, this attribute can be set to false(or left out as it defaults to false). This will cause the data from testData1.csv file to be written to testData.csv file and then the tests will be executed. So the test will be executed only for the overwritten data in testData.csv.
