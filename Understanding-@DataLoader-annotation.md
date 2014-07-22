@@ -285,10 +285,12 @@ The following is a code listing which demonstrates how this attribute may be use
 
 1. The DataLoaderWriteDataDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV file. 
 1. Note that the writeData attribute is not really specified, since it defaults to true. So by default data will be written back to the input file. If we do not want this data to be written to the input file, we need to set this attribute to false as follows:
+
 `
 	@DataLoader(filePaths={"testData.csv"},writeData=false)
 `
-1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5. This value which is returned by this method will be written back to the input CSV file once the test is executed.
+
+3. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5. So this value will be written back to the input CSV file once the test is executed.
 
 
 **Input CSV file**
@@ -321,7 +323,9 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 	"",Anuj,31,0,5,0.0
 
 `
+
 As can be seen, 2 additional columns are added to the input file:
+
 1. Actual result – which has the value returned by the simpleTestMethod
 1. Duration – This specifies the duration of each run of the simpleTestMethod
 
