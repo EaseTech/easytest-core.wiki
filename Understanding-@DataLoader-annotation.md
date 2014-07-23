@@ -34,7 +34,7 @@ This attribute accepts a String[] i.e. a String array of file paths. The path ca
 **Default value**
 ***
 
-Default value is an empty array. However it is necessary to specify a value here, otherwise an exception will occur.
+Default value is an empty array.
 
 
 ### Sample Usage
@@ -59,7 +59,7 @@ The following is a code listing which demonstrates how this attribute may be use
 			 
 					
 		     @Test
-		     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+		     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age){
 		    	 
 		     }
 		 }
@@ -70,7 +70,7 @@ The following is a code listing which demonstrates how this attribute may be use
 ***
 
 1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used with a value of “testData.csv”. This indicates that the input data for testing should be used from this file. In this example a csv file is used, but an excel/xml file may also be used. 
-1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called  name , age , expectedOutput. The values for these parameters will be obtained from the input CSV file.
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 2 parameters called  name , age. The values for these parameters will be obtained from the input CSV file.
 
 **Input CSV file**
 
@@ -80,13 +80,13 @@ The following is a code listing which demonstrates how this attribute may be use
 The following is the input CSV file used in this example:
 
 
-	            simplTestMethod,name,age,expectedOutput
-                               	,Ravi,32,1
-                               	,Christiaan,29,2
-                               	,Anuj,31,0	
+	            simplTestMethod,name,age
+                               	,Ravi,32
+                               	,Christiaan,29
+                               	,Anuj,31
 
 
-The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
 **Output**
 
@@ -99,7 +99,7 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 **Attribute Description**
 
 ***
-LoaderType  attribute specifies the type of file that will have the input data. This annotation is not really required as EasyTest can look up the file extension to figure out the file type.   LoaderType is present merely to give hint to EasyTest. It is also used to specify that the loader is Custom and not a standard loader.
+LoaderType  attribute specifies the type of loader that will be used to load the input data. This attribute is not really required as EasyTest can look up the file extension to figure out the file type. LoaderType is present merely to give hint to EasyTest. It is also used to specify that the loader is Custom and not a standard loader.
 
 **Javadoc**
 ***
@@ -112,22 +112,22 @@ Java documentation for the loaderType attribute can be found [here](http://easet
 The input to this attribute is an enum constant of type  [LoaderType](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loaderType())
 
 So briefly, this attribute can have the following values:
-1. LoaderType.CSV - Identifies that the type of file is a framework based CSV file.
+1. LoaderType.CSV - Identifies that the type of test data file is a framework based CSV file and [CSVDataLoader](https://github.com/EaseTech/easytest-core/blob/master/src/main/java/org/easetech/easytest/loader/CSVDataLoader.java) will be used to load the test data.
 
-1. LoaderType.CUSTOM - Identifies that the type of file is a user defined custom type.
+1. LoaderType.CUSTOM - Identifies that the test data will be loaded using the user defined custom loader.
 
-1. LoaderType.EXCEL - Identifies that the type of file is a framework based EXCEL file.
+1. LoaderType.EXCEL - Identifies that the type of test data file is a framework based EXCEL file and [ExcelDataLoader](https://github.com/EaseTech/easytest-core/blob/master/src/main/java/org/easetech/easytest/loader/ExcelDataLoader.java) will be used to load the test data.
 
-1. LoaderType.NONE - Identifies that the user has not specified any specific loader type.
+1. LoaderType.NONE - Identifies that the user has not specified any specific loader type. This is also the default value.
 
-1. LoaderType.XML - Identifies that the type of file is a framework based XML file.
+1. LoaderType.XML - Identifies that the type of test data file is a framework based XML file and [XMLDataLoader](https://github.com/EaseTech/easytest-core/blob/master/src/main/java/org/easetech/easytest/loader/XMLDataLoader.java) will be used to load the test data.
 
 
 **Default value**
 ***
 
 The default value for this attribute is [LoaderType.NONE](http://easetech.github.io/easytest-core/org/easetech/easytest/loader/LoaderType.html#NONE)
-Note that this is an optional attribute, so NONE indicates that the user has not specified any loader type.
+Note that this is an optional attribute, so NONE indicates that the user has not specified any CUSTOM loader type and one of the internal Data Loaders will be used to load the test data.
 
 
 ### Sample Usage
@@ -153,8 +153,8 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 		 private Businesslogic businessLogic = new Businesslogic();
 	
 	     @Test
-	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
-	    	 businessLogic.saveData(name, age, expectedOutput);
+	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age){
+	    	 businessLogic.saveData(name, age);
 	     }
 	 }
 `
@@ -165,7 +165,7 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 1. The DataLoaderLoaderTypeDemo class is annotated with the DataLoader annotation.
 1. The filePaths attribute is used to specify the path of the input CSV file. 
 1. The loaderType attribute is specified with value as LoaderType.CSV. This indicates that the input file is a csv file.  
-1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file.
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 2 parameters called name , age which will be obtained from the input CSV file.
 
 
 **Input CSV file**
@@ -174,14 +174,14 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 The following is the input CSV file used in this example:
 
 
-	            simplTestMethod,name,age,expectedOutput
-                               	,Ravi,32,1
-                               	,Christiaan,29,2
-                               	,Anuj,31,0
+	            simplTestMethod,name,age
+                               	,Ravi,32
+                               	,Christiaan,29
+                               	,Anuj,31
 
 
 
-The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
 **Output**
 
@@ -193,7 +193,7 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 
 **Attribute Description**
 
-This attribute specifies the custom loader that will be used by EasyTest to load the test data. As mentioned previously, EasyTest currently supports loading data from CSV,XML and Excel files. If you want data to be loaded from some other source, then you can use define your own custom loader class and specify the name of the class as the value of this attribute. 
+This attribute specifies the custom loader that will be used by EasyTest to load the test data. As mentioned previously, EasyTest currently supports loading data from CSV,XML and Excel files. If you want data to be loaded from some other source, then you can define your own custom loader class and specify the name of the class as the value of this attribute. 
 
 ***
 **Javadoc**
@@ -247,8 +247,8 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 ***
 
 1. The DataLoaderCustomLoaderDemo is annotated with the loader attribute. It is assigned the name of the class which will load the data for this test.
-1. The testGetItemsWithCustomLoader method accepts one parameter which is a type of a class called Itemid. 
-1. The CustomObjectDataLoader class specifies how to read data from the ItemId class and invoke this test multiple times for all the item ids
+1. The testGetItemsWithCustomLoader method accepts one parameter which is a type of a class called Item. 
+1. The CustomObjectDataLoader class specifies how to read data from the Item class and invoke this test multiple times for all the items.
 
 
 **Input **
