@@ -257,6 +257,91 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 
 In this case, no external file is used as input. Instead the data is specified in the CustomDataLoader for Item instances as detailed below.
 
+_**Item class**_
+
+`
+
+	package easytech.demo;
+	
+	public class Item {
+		
+		public Item(int id, String name) {
+			super();
+			this.id = id;
+			this.name = name;
+		}
+		private int id;
+		private String name;
+		
+		
+		public int getId() {
+			return id;
+		}
+		public void setId(int id) {
+			this.id = id;
+		}
+		public String getName() {
+			return name;
+		}
+		public void setName(String name) {
+			this.name = name;
+		}
+	
+	}
+
+`
+
+As can be seen, this is a simple POJO that has 2 fields, id and name. A constructor is used to initialize these fields and getter/setter methods are also present.
+
+_**CustomObjectLoader class**_
+
+`
+
+	package easytech.demo;
+	
+	import java.util.ArrayList;
+	import java.util.HashMap;
+	import java.util.List;
+	import java.util.Map;
+	import org.easetech.easytest.io.Resource;
+	import org.easetech.easytest.loader.Loader;
+	
+	/**
+	 * 
+	 * A Custom Data Loader that simply provides data from the class itself without reading any external files.
+	 * 
+	 */
+	public class CustomObjectDataLoader implements Loader {
+	
+		public Map<String, List<Map<String, Object>>> loadData(Resource resource) {
+	        Map<String, List<Map<String, Object>>> result = new HashMap<String, List<Map<String, Object>>>();
+	        List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
+	        Map<String, Object> map1 = new HashMap<String, Object>();
+	        Map<String, Object> map2 = new HashMap<String, Object>();
+	        Item item1 = new Item (1, "Item1");
+	        Item item2= new Item (1, "Item2");
+	        map1.put("Item", item1);
+	        map2.put("Item", item2);
+	        list.add(map1);
+	        list.add(map2);
+	        result.put("testGetItemsWithCustomLoader", list);
+	        return result;
+	    }
+	
+		
+		
+	    
+	    public void writeData(Resource resource, Map<String, List<Map<String, Object>>> actualData, String... methodName) {
+	        // TODO Auto-generated method stub
+	
+	    }
+	
+	}
+
+`
+
+
+
 **Output**
 
 ***
