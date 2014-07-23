@@ -29,7 +29,7 @@ Java documentation for the filePaths attribute can be found [here](http://easete
 **Attribute Input**
 ***
 
-This attribute accepts a String[] i.e. a String array of filenames.
+This attribute accepts a String[] i.e. a String array of file paths. The path can be either a classpath, url path or a local directory path.
 
 **Default value**
 ***
