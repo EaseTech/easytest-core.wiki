@@ -193,32 +193,61 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 
 **Attribute Description**
 
+This attribute specifies the custom loader that will be used by EasyTest to load the test data. As mentioned previously, EasyTest currently supports loading data from CSV,XML and Excel files. If you want data to be loaded from some other source, then you can use define your own custom loader class and specify the name of the class as the value of this attribute. 
+
 ***
 **Javadoc**
 ***
 
-Java documentation for the filePaths attribute can be found [here]
+Java documentation for the loader attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loader())
 
 **Attribute Input**
 ***
 
+Name of the class that will be used to load the custom data. 
 
 
 **Default value**
 ***
-
+The default value of this attribute is org.easetech.easytest.loader.EmptyLoader.class.
+Note that this attribute is optional. So if not specified, it defaults to EmptyLoader.class
 
 
 ### Sample Usage
+
+`
+
+	package easytech.demo;
+
+	import org.easetech.easytest.annotation.DataLoader;
+	import org.easetech.easytest.runner.DataDrivenTestRunner;
+	import org.junit.Test;
+	import org.junit.runner.RunWith;
+
+	@RunWith(DataDrivenTestRunner.class)
+
+	public class DataLoaderCustomLoaderDemo{
+	 
+		@Test
+    	@DataLoader(loader = CustomObjectDataLoader.class)
+    	public void testGetItemsWithCustomLoader(ItemId itemid){
+   	 	System.out.println("Item id="+itemid.getValue());
+    	}
+	}
+
+
+`
 
 **Code Description**
 
 ***
 
+1. The DataLoaderCustomLoaderDemo is annotated with the loader attribute. It is assigned the name of the class which will load the data for this test.
+1. The testGetItemsWithCustomLoader method accepts one parameter which is a type of a class called Itemid. 
+1. The CustomObjectDataLoader class specifies how to read data from the ItemId class and invoke this test multiple times for all the item ids
 
-**Input CSV file**
 
-***
+**Input **
 
 ***
 
