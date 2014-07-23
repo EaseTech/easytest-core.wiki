@@ -340,11 +340,38 @@ _**CustomObjectLoader class**_
 
 `
 
+_**Code Explanation**_
+
+1. This class implements  the Loader interface
+1. The main method here is the loadData method
+
+**_loadData method_**
+
+1. The loadData method reads data from the Resource instance passed as parameter. In this case, since the data to be read is hardcoded into this method, this parameter is not used
+1. Its return type is a Map in which the key is the methodName for which the data is being loaded and the value is a List. This map is first created.
+1. Each element in this list is a Map object.
+1. This Map object has key value pairs corresponding to the data being loaded. So in this case 2 Item instances are created with some test data and added to 2 Maps.
+1. Note that the key value in this map must match the parameter name specified in the test method. If no parameter name is not specified, then EasyTest will take the Class Type of the parameter and try to match it with the param name passed as test data.  So since we are trying to load data of type “Item”, they key to this map should be “Item” since no parameter name is specified in the test method name. If the test method was specified as follows:
+
+`
+
+	public void testGetItemsWithCustomLoader(@Param(name="name")Item item)
+
+
+`
+
+Then in this case, they key to this Map needs to be specified as “name”  
+
+
+6. The Maps are added to the list and the List is added to the final map which has the method name as the key
+
 
 
 **Output**
 
 ***
+
+When this code is executed, the CustomDataLoader  will run the test 2 times, for both the item instances specified. 
 
 ## writeData
 
