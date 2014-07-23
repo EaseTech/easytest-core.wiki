@@ -217,22 +217,26 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 
 `
 
-	package easytech.demo;
-
+		package easytech.demo;
+	
 	import org.easetech.easytest.annotation.DataLoader;
 	import org.easetech.easytest.runner.DataDrivenTestRunner;
 	import org.junit.Test;
 	import org.junit.runner.RunWith;
-
+	
 	@RunWith(DataDrivenTestRunner.class)
-
+	
 	public class DataLoaderCustomLoaderDemo{
-	 
+		
 		@Test
-    	@DataLoader(loader = CustomObjectDataLoader.class)
-    	public void testGetItemsWithCustomLoader(ItemId itemid){
-   	 	System.out.println("Item id="+itemid.getValue());
-    	}
+	    @DataLoader(loader = CustomObjectDataLoader.class)
+	    public void testGetItemsWithCustomLoader(Item item){
+	   	 System.out.println("Item id="+item.getId());
+	   	System.out.println("Item name="+item.getName());
+	   	 
+	    }
+		 
+	
 	}
 
 
@@ -250,6 +254,8 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 **Input **
 
 ***
+
+In this case, no external file is used as input. Instead the data is specified in the CustomDataLoader for Item instances as detailed below.
 
 **Output**
 
