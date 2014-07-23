@@ -5,11 +5,11 @@ EasyTest provides its users with the facility to do Data Driven Testing in Java 
 
 Following is the list of attributes of the Dataloader annotation:
 
-1. filePaths – This attribute specifies list of files representing the input test data for the given test method. 
-2. loaderType - The type of file that contains the data.
-3. Loader - The custom Loader class that will be used by EasyTest to load the test data
-4. writeData - Boolean identifying whether the data should be written back to the file or not. Default behavior is that the data will be written back to the file.
-5. appendData - Boolean identifying whether data specified in two different files for the same method  should be appended or replaced. Default behavior is to replace the data present in one file from the other.  @return whether data should be appended or not
+1. **filePaths** – This attribute specifies list of files representing the input test data for the given test method. 
+2. **loaderType** - The type of file that contains the data.
+3. **Loader** - The custom Loader class that will be used by EasyTest to load the test data
+4. **writeData** - Boolean identifying whether the data should be written back to the file or not. Default behavior is that the data will be written back to the file.
+5. **appendData** - Boolean identifying whether data specified in two different files for the same method  should be appended or replaced. Default behavior is to replace the data present in one file from the other. 
 
 The subsequent sections explain each attribute in detail.
 
