@@ -114,14 +114,11 @@ Java documentation for the loaderType attribute can be found [here](http://easet
 The input to this attribute is an enum constant of type  [LoaderType](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loaderType())
 
 So briefly, this attribute can have the following values:
+
 1. LoaderType.CSV - Identifies that the type of test data file is a framework based CSV file and [CSVDataLoader](https://github.com/EaseTech/easytest-core/blob/master/src/main/java/org/easetech/easytest/loader/CSVDataLoader.java) will be used to load the test data.
-
 2. LoaderType.CUSTOM - Identifies that the test data will be loaded using the user defined custom loader.
-
 3. LoaderType.EXCEL - Identifies that the type of test data file is a framework based EXCEL file and [ExcelDataLoader](https://github.com/EaseTech/easytest-core/blob/master/src/main/java/org/easetech/easytest/loader/ExcelDataLoader.java) will be used to load the test data.
-
 4. LoaderType.NONE - Identifies that the user has not specified any specific loader type. This is also the default value.
-
 5. LoaderType.XML - Identifies that the type of test data file is a framework based XML file and [XMLDataLoader](https://github.com/EaseTech/easytest-core/blob/master/src/main/java/org/easetech/easytest/loader/XMLDataLoader.java) will be used to load the test data.
 
 
@@ -549,3 +546,24 @@ testData1.csv is as follows:
 
 Since appendData is set to true, data from both files will be used. So the test will be run 6 times, 3 times for the data in testData.csv file and 3 times for the data in testData1.csv file.
 Note, in case we do not want data from both files to be used, this attribute can be set to false(or left out as it defaults to false). This will cause the data from testData1.csv file to be written to testData.csv file and then the tests will be executed. So the test will be executed only for the overwritten data in testData.csv.
+
+## Overridding dataloader annotation
+
+As mentioned earlier, the DataLoader annotation can be specified at class level as well as method level. When specified at method level, DataLoader annotation will always override the class level DataLoader annotation for that particular test method.
+
+### Sample Usage
+
+`
+
+
+
+
+
+
+
+`
+
+**Code Description**
+***
+
+
