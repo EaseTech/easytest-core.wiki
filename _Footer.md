@@ -1,1 +1,1 @@
-For any queries please contact anujkumar@easetech.org
+For any queries/issues/clarifications please contact anujkumar@easetech.org
