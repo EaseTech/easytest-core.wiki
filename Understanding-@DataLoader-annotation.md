@@ -556,7 +556,28 @@ As mentioned earlier, the DataLoader annotation can be specified at class level 
 `
 
 
-
+	package easytech.demo;
+	
+	
+	import org.easetech.easytest.annotation.DataLoader;
+	import org.easetech.easytest.annotation.Param;
+	import org.easetech.easytest.runner.DataDrivenTestRunner;
+	import org.junit.Test;
+	import org.junit.runner.RunWith;
+	
+	
+	
+	 @RunWith(DataDrivenTestRunner.class)
+	 @DataLoader(filePaths={"testData.csv"})
+	 public class DataLoaderOverriddingDemo{
+		 
+		 		
+	     @Test
+	     @DataLoader(filePaths={"testData1.csv"})
+	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+	    	System.out.println("Name="+name); 
+	     }
+	 }
 
 
 
@@ -566,4 +587,49 @@ As mentioned earlier, the DataLoader annotation can be specified at class level 
 **Code Description**
 ***
 
+1. The DataLoaderOverriddingDemo class is annotated with the DataLoader annotation and the filePaths attribute is specified to specify the input file as testData.csv
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 2 parameters called name , age.
+1. The test method is also annotated with the DataLoader annotation and the filePaths attribute is specified to specify the input file as testData1.csv
+1. Since the method level annotation overrides the class level annotation, the file specified with the method level annotation will be used and so the test will be executed for the data specified in testData1.csv
 
+**Input**
+***
+
+This example uses 2 CSV files as input.
+
+testData.csv is as follows:
+
+ 	simplTestMethod,name,age
+                            	,Ravi,32
+                            	,Christiaan,29
+                            	,Anuj,31
+
+
+testData1.csv is as follows:
+
+
+ 	simplTestMethod,name,age
+                            	,Ravi2,32
+                            	,Christiaan2,29
+                            	,Anuj2,31
+
+
+
+**Output**
+
+***
+
+As mentioned previously, since the method level annotation overrides the class level annotation,  the test is executed using the test data in the file specified at the method level i.e. testData1.csv.
+
+Following is the output of running this test:
+
+`
+
+	log4j:WARN No appenders could be found for logger (org.easetech.easytest.loader.CSVDataLoader).
+	log4j:WARN Please initialize the log4j system properly.
+	Name=Ravi2
+	Name=Christiaan2
+	Name=Anuj2
+
+
+`
