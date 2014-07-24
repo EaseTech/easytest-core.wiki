@@ -150,11 +150,9 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 	 @DataLoader(filePaths={"testData.csv"},loaderType=LoaderType.CSV)
 	 public class DataLoaderLoaderTypeDemo{
 		 
-		 private Businesslogic businessLogic = new Businesslogic();
-	
 	     @Test
 	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age){
-	    	 businessLogic.saveData(name, age);
+	    	
 	     }
 	 }
 `
