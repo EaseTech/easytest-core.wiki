@@ -248,10 +248,10 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 
 1. The DataLoaderCustomLoaderDemo is annotated with the loader attribute. It is assigned the name of the class which will load the data for this test.
 1. The testGetItemsWithCustomLoader method accepts one parameter which is a type of a class called Item. 
-1. The CustomObjectDataLoader class specifies how to read data from the Item class and invoke this test multiple times for all the items.
+1. The CustomObjectDataLoader class specifies how to read data from the Item class and invoke this test multiple times for all the Item instances specified via the Custom loader.
 
 
-**Input **
+**Input**
 
 ***
 
@@ -342,28 +342,29 @@ _**CustomObjectLoader class**_
 
 _**Code Explanation**_
 
-1. This class implements  the Loader interface
-1. The main method here is the loadData method
+1. This class implements  the [Loader](http://easetech.github.io/easytest-core/org/easetech/easytest/loader/Loader.html)interface
+1. This interface defines 2 methods, loadData and writeData. The loadData is the main method and is described below.
 
 **_loadData method_**
 
-1. The loadData method reads data from the Resource instance passed as parameter. In this case, since the data to be read is hardcoded into this method, this parameter is not used
+
+1. The loadData method reads data from the Resource instance passed as parameter. In this case, since the data to be read is hardcoded into this method, this parameter is not used.
 1. Its return type is a Map in which the key is the methodName for which the data is being loaded and the value is a List. This map is first created.
-1. Each element in this list is a Map object.
-1. This Map object has key value pairs corresponding to the data being loaded. So in this case 2 Item instances are created with some test data and added to 2 Maps.
-1. Note that the key value in this map must match the parameter name specified in the test method. If no parameter name is not specified, then EasyTest will take the Class Type of the parameter and try to match it with the param name passed as test data.  So since we are trying to load data of type “Item”, they key to this map should be “Item” since no parameter name is specified in the test method name. If the test method was specified as follows:
+1. Each element in this list is a Map object. 2 Map objects are created to store data corresponding to 2 Item instances for which the tests need to be executed.
+1. This Map object has key value pairs corresponding to the data being loaded. So in this case 2 Item instances are created with some test data and added to the two Maps.
+1. Note that the key value in this map must match the parameter name specified in the test method. If no parameter name is specified, then EasyTest will take the Class Type of the parameter and try to match it with the param name passed as test data.  So since we are trying to load data of type “Item”, they key to this map should be “Item” since no parameter name is specified in the test method name. If the test method was specified as follows:
 
 `
 
-	public void testGetItemsWithCustomLoader(@Param(name="name")Item item)
+ 	public void testGetItemsWithCustomLoader(@Param(name="name")Item item)
 
 
-`
+ `
 
 Then in this case, they key to this Map needs to be specified as “name”  
 
 
-6. The Maps are added to the list and the List is added to the final map which has the method name as the key
+6) The Maps are added to the List and the List is added to the final map which has the method name as the key
 
 
 
@@ -420,7 +421,7 @@ The following is a code listing which demonstrates how this attribute may be use
 		 
 			
 	     @Test
-	     public int simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+	     public int simplTestMethod(@Param(name="name")String name , @Param(name="age")int age){
 	    	 return 5;
 	     }
 	 }
@@ -437,7 +438,7 @@ The following is a code listing which demonstrates how this attribute may be use
 	@DataLoader(filePaths={"testData.csv"},writeData=false)
 `
 
-3. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5. So this value will be written back to the input CSV file once the test is executed.
+3) A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 2 parameters called name and age which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5. So this value will be written back to the input CSV file once the test is executed.
 
 
 **Input CSV file**
@@ -447,14 +448,14 @@ The following is a code listing which demonstrates how this attribute may be use
 The following is the input CSV file used in this example:
 
 
-	            simplTestMethod,name,age,expectedOutput
-                               	,Ravi,32,1
-                               	,Christiaan,29,2
-                               	,Anuj,31,0
+	            simplTestMethod,name,age
+                               	,Ravi,32
+                               	,Christiaan,29
+                               	,Anuj,31
 
 
 
-The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age , expectedOutput. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
+The first column specifies the name of the method for which the test data is required, in this case "simpleTestMethod". Next in the same column, the input parameter names that are used in the test method are defined. In this case the parameters are : name , age. All these are comma separated as required for a CSV file. The subsequent records define the actual data associated with the test method and for each parameter.
 
 **Output**
 
@@ -464,10 +465,10 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 
 `
 
-	simplTestMethod,name,age,expectedOutput,ActualResult,Duration(ms)
-	"",Ravi,32,1,5,1.0
-	"",Christiaan,29,2,5,0.0
-	"",Anuj,31,0,5,0.0
+	simplTestMethod,name,age,ActualResult,Duration(ms)
+	"",Ravi,32,5,1.0
+	"",Christiaan,29,5,0.0
+	"",Anuj,31,5,0.0
 
 `
 
@@ -527,7 +528,7 @@ The default value of this attribute is false which indicates that data from the 
 		 
 		
 	     @Test
-	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age , @Param(name="expectedOutput")int expectedOutput){
+	     public void simplTestMethod(@Param(name="name")String name , @Param(name="age")int age){
 	    	 
 	     }
 	 }
@@ -539,7 +540,7 @@ The default value of this attribute is false which indicates that data from the 
 ***
 1. The DataLoadderFilePathsDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV files .In this case 2 files are specified, testData.csv and testData1.csv
 1. The appendData attribute is used and is set to a value of true in order to specify that the data from both the input files should be used.
-1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 3 parameters called name , age , expectedOutput which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5.
+1. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 2 parameters called name and age which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5.
 
 
 **Input CSV file**
@@ -552,10 +553,10 @@ testData.csv is as follows:
 
 `
 
- 	simplTestMethod,name,age,expectedOutput
-                            	,Ravi,32,1
-                            	,Christiaan,29,2
-                            	,Anuj,31,0
+ 	simplTestMethod,name,age
+                            	,Ravi,32
+                            	,Christiaan,29
+                            	,Anuj,31
 `
 
 
@@ -563,10 +564,10 @@ testData1.csv is as follows:
 
 `
 
- 	simplTestMethod,name,age,expectedOutput
-                            	,Ravi2,32,1
-                            	,Christiaan2,29,2
-                            	,Anuj2,31,0
+ 	simplTestMethod,name,age
+                            	,Ravi2,32
+                            	,Christiaan2,29
+                            	,Anuj2,31
 `
 
 
