@@ -41,7 +41,7 @@ Default value is an empty array.
 
 The following is a code listing which demonstrates how this attribute may be used:
 
-`
+
 
 		package easytech.demo;
 		
@@ -63,7 +63,7 @@ The following is a code listing which demonstrates how this attribute may be use
 		    	 
 		     }
 		 }
-`
+
 
 **Code Description**
 
@@ -133,7 +133,7 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 
 
 ### Sample Usage
-`
+
 	
 	
 	
@@ -157,7 +157,7 @@ Note that this is an optional attribute, so NONE indicates that the user has not
 	    	
 	     }
 	 }
-`
+
 
 **Code Description**
 
@@ -215,7 +215,7 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 
 ### Sample Usage
 
-`
+
 
 		package easytech.demo;
 	
@@ -239,9 +239,6 @@ Note that this attribute is optional. So if not specified, it defaults to EmptyL
 	
 	}
 
-
-`
-
 **Code Description**
 
 ***
@@ -261,7 +258,6 @@ In this case, no external file is used as input. Instead the data is specified i
 
 _**Item class**_
 
-`
 
 	package easytech.demo;
 	
@@ -291,13 +287,11 @@ _**Item class**_
 	
 	}
 
-`
 
 As can be seen, this is a simple POJO that has 2 fields, id and name. A constructor is used to initialize these fields and getter/setter methods are also present.
 
 _**CustomObjectLoader class**_
 
-`
 
 	package easytech.demo;
 	
@@ -331,7 +325,6 @@ _**CustomObjectLoader class**_
 	    }
 	}
 
-`
 
 _**Code Explanation**_
 
@@ -347,12 +340,10 @@ _**Code Explanation**_
 1. This Map object has key value pairs corresponding to the data being loaded. So in this case 2 Item instances are created with some test data and added to the two Maps.
 1. Note that the key value in this map must match the parameter name specified in the test method. If no parameter name is specified, then EasyTest will take the Simple Name of the Class of the parameter and try to match it with the param name passed as test data.  So since we are trying to load data of type “Item”, the key to this map should be “Item” since no parameter name is specified in the test method name. If the test method was specified as follows:
 
-`
 
  	public void testGetItemsWithCustomLoader(@Param(name="name")Item item)
 
 
- `
 
 Then in this case, they key to this Map needs to be specified as “name”  
 
@@ -396,7 +387,6 @@ The default value of this attribute is true which indicates that the output of t
 ### Sample Usage
 
 The following is a code listing which demonstrates how this attribute may be used:
-`
 
 	package easytech.demo;
 	
@@ -418,7 +408,6 @@ The following is a code listing which demonstrates how this attribute may be use
 	    	 return 5;
 	     }
 	 }
-`
 
 **Code Description**
 
@@ -427,9 +416,7 @@ The following is a code listing which demonstrates how this attribute may be use
 1. The DataLoaderWriteDataDemo class is annotated with the DataLoader annotation. The filePaths attribute is used to specify the path of the input CSV file. 
 2. Note that the writeData attribute is not really specified, since it defaults to true. So by default data will be written back to the input file. If we do not want this data to be written to the input file, we need to set this attribute to false as follows:
 
-`
 	@DataLoader(filePaths={"testData.csv"},writeData=false)
-`
 
 3. A method called simpleTestMethod is defined. This is the actual test method that needs to be invoked with different data sets. It accepts 2 parameters called name and age which will be obtained from the input CSV file. It returns an integer value. For demo purpose, this is hard-coded to 5. So this value will be written back to the input CSV file once the test is executed.
 
@@ -456,14 +443,12 @@ The first column specifies the name of the method for which the test data is req
 
 When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. Also, the input file will be modified as follows:
 
-`
 
 	simplTestMethod,name,age,ActualResult,Duration(ms)
 	"",Ravi,32,5,1.0
 	"",Christiaan,29,5,0.0
 	"",Anuj,31,5,0.0
 
-`
 
 As can be seen, 2 additional columns are added to the input file:
 
@@ -502,7 +487,6 @@ The default value of this attribute is false which indicates that data from the 
 
 ***
 
-`
 
 	package easytech.demo;
 	
@@ -526,7 +510,6 @@ The default value of this attribute is false which indicates that data from the 
 	     }
 	 }
 
-`
 
 **Code Description**
 
@@ -544,24 +527,19 @@ This example uses 2 CSV files as input.
 
 testData.csv is as follows:
 
-`
-
  	simplTestMethod,name,age
                             	,Ravi,32
                             	,Christiaan,29
                             	,Anuj,31
-`
 
 
 testData1.csv is as follows:
 
-`
 
  	simplTestMethod,name,age
                             	,Ravi2,32
                             	,Christiaan2,29
                             	,Anuj2,31
-`
 
 
 
