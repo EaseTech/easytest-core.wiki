@@ -595,7 +595,7 @@ This example uses 2 CSV files as input.
 
 testData.csv is as follows:
 
- 	simplTestMethod,name,age
+ 	         simplTestMethod,name,age
                             	,Ravi,32
                             	,Christiaan,29
                             	,Anuj,31
@@ -604,7 +604,7 @@ testData.csv is as follows:
 testData1.csv is as follows:
 
 
- 	simplTestMethod,name,age
+ 	          simplTestMethod,name,age
                             	,Ravi2,32
                             	,Christiaan2,29
                             	,Anuj2,31
