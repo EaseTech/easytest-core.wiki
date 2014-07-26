@@ -13,18 +13,12 @@ Following is the list of attributes of the Dataloader annotation:
 
 The subsequent sections explain each attribute in detail.
 
-## filePaths
+## filePaths([JavaDoc](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#filePaths()))
 
 **Attribute Description**
 ***
 
 Filepaths attribute specifies the list of files containing the input test data for the given test method. Multiple files may be specified here. Note that currently EasyTest supports files of type CSV, EXCEL and XML. If users wish to load data from some other filetype, they can do so by specifying a custom loader. More details about this are specified in the description of the loader attribute below.
-
-
-**Javadoc**
-***
-
-Java documentation for the filePaths attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#filePaths()).
 
 **Attribute Input**
 ***
@@ -96,17 +90,12 @@ When this code is run, the test method i.e. simpleTestMethod will be executed as
 
 
 
-## loaderType
+## loaderType([JavaDoc](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loaderType()))
 
 **Attribute Description**
 
 ***
 LoaderType  attribute specifies the type of loader that will be used to load the input test data. This attribute is not really required as EasyTest can look up the file extension to figure out the file type. LoaderType is present merely to give hint to EasyTest. It is also used to specify that the loader is Custom and not a standard loader. Everytime a user uses his own format or mechanism to load the test data, he should specify the value of LoaderType as CUSTOM.
-
-**Javadoc**
-***
-
-Java documentation for the loaderType attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loaderType()).
 
 **Attribute Input**
 ***
@@ -186,17 +175,11 @@ The first column specifies the name of the method for which the test data is req
 
 When this code is run, the test method i.e. simpleTestMethod will be executed as many times as there are records in the input file. So in this case since there are 3 records in the input file, the test will be run 3 times.
 
-## loader
+## loader([JavaDoc](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loader()))
 
 **Attribute Description**
 
 This attribute specifies the custom loader that will be used by EasyTest to load the test data. As mentioned previously, EasyTest currently supports loading data from CSV,XML and Excel files. If you want data to be loaded from some other source, then you can define your own custom loader class and specify the name of the class as the value of this attribute. 
-
-***
-**Javadoc**
-***
-
-Java documentation for the loader attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#loader())
 
 **Attribute Input**
 ***
@@ -355,19 +338,12 @@ Then in this case, they key to this Map needs to be specified as “name”
 
 When this code is executed, the CustomDataLoader  will run the test 2 times, for both the item instances specified. 
 
-## writeData
+## writeData([JavaDoc](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#writeData()))
 
 **Attribute Description**
 
 This is a Boolean attribute which specifies whether the data returned by a test method should be written back to the input file. It defaults to true indicating that the data should be written back to the file.  Note that data will be written back to the file only if the test method returns something. In case the test method returns void, then even though this attribute is set to true, nothing will be written back to the file.
 In case we do not need the data to be written back to the file, we need to set this flag to false.
-
-
-***
-**Javadoc**
-***
-
-The Javadoc for this attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#writeData())
 
 
 **Attribute Input**
@@ -453,17 +429,11 @@ As can be seen, 2 additional columns are added to the input file:
 1. Duration – This specifies the duration of each run of the simpleTestMethod
 
 
-## appendData
+## appendData([JavaDoc](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#appendData()))
 
 **Attribute Description**
 
 This attribute specifies whether data specified in two different files for the same method should be appended or replaced.  If this flag is set to true, then data in the first file will be appended with the data in the second file before the test is run. So the test will be executed for both sets of data. Default  value of this flag is false which indicates that data should be replaced. So the data in the first file will be replaced by the data in the 2nd file before the test is run. So the test will be executed only for the data in the 2nd file. 
-
-***
-**Javadoc**
-***
-
-Java documentation for the appendData attribute can be found [here](http://easetech.github.io/easytest-core/org/easetech/easytest/annotation/DataLoader.html#appendData())
 
 **Attribute Input**
 ***
@@ -624,6 +594,5 @@ Following is the output of running this test:
 	Name=Ravi2
 	Name=Christiaan2
 	Name=Anuj2
-
 
 
