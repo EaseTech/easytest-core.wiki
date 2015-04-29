@@ -6,6 +6,7 @@ This is an incomplete list of EasyTest Clients. If you do not find the name of y
 * BOEING - http://www.boeing.com/
 * LIFERAY - http://www.liferay.com/
 * Expedia - http://expedia.com
+* PlusNet - https://www.plus.net/
 * Vocera - http://www.vocera.com/
 * SEB - http://seb.se/
 * AYOXXA - http://ayoxxa.com/
