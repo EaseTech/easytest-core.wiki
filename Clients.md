@@ -4,6 +4,8 @@ This is an incomplete list of EasyTest Clients. If you do not find the name of y
 
 * VISA - https://www.visa.co.uk/
 * BOEING - http://www.boeing.com/
+* LIFERAY - http://www.liferay.com/
+* Expedia - http://expedia.com
 * Vocera - http://www.vocera.com/
 * SEB - http://seb.se/
 * AYOXXA - http://ayoxxa.com/
@@ -13,4 +15,10 @@ This is an incomplete list of EasyTest Clients. If you do not find the name of y
 * TNSI - http://tnsi.com
 * Airvana - http://www.airvana.com/
 * MKCL - http://www.mkcl.org/en/
+* T-Tech Solutions - http://www.ttechsolutions.net/
+* Ivy Comptech - http://ivycomptech.com
+* ZFIN - http://zfin.org/
+* in.com - http://www.in.com/
+* Center of Financial Technologies - http://www.cft.ru/
+* Kaufman Rossin Fund Service - https://krfs.com/
 
