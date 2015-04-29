@@ -26,5 +26,6 @@ Also, if you see the name of your company here and you believe it is not using E
 * Center of Financial Technologies - http://www.cft.ru/
 * Kaufman Rossin Fund Service - https://krfs.com/
 * Quadrant 4 Systems - www.qfor.com
+* CG Technology - http://www.cgtglobal.com/
 
 
