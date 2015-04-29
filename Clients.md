@@ -1,1 +1,16 @@
-List of EasyTest Clients
+# EasyTest Clients
+
+This is an incomplete list of EasyTest Clients. If you do not find the name of your company on it, we strongly encourage you to list it here. It would help grow the community of EasyTest.
+
+* VISA - https://www.visa.co.uk/
+* BOEING - http://www.boeing.com/
+* Vocera - http://www.vocera.com/
+* SEB - http://seb.se/
+* AYOXXA - http://ayoxxa.com/
+* OP.pl - http://op.pl
+* LiteSolutions - http://www.litesolutions.es/
+* Dice - http://www.dice.com/
+* TNSI - http://tnsi.com
+* Airvana - http://www.airvana.com/
+* MKCL - http://www.mkcl.org/en/
+
