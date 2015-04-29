@@ -9,6 +9,7 @@ This is an incomplete list of EasyTest Clients. If you do not find the name of y
 * PlusNet - https://www.plus.net/
 * Vocera - http://www.vocera.com/
 * SEB - http://seb.se/
+* Intuit - http://www.intuit.com/
 * AYOXXA - http://ayoxxa.com/
 * OP.pl - http://op.pl
 * LiteSolutions - http://www.litesolutions.es/
@@ -22,4 +23,6 @@ This is an incomplete list of EasyTest Clients. If you do not find the name of y
 * in.com - http://www.in.com/
 * Center of Financial Technologies - http://www.cft.ru/
 * Kaufman Rossin Fund Service - https://krfs.com/
+* Quadrant 4 Systems - www.qfor.com
+
 
