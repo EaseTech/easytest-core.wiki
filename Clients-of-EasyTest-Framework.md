@@ -11,6 +11,7 @@ This is an incomplete list of EasyTest Clients. If you do not find the name of y
 * SEB - http://seb.se/
 * Intuit - http://www.intuit.com/
 * AYOXXA - http://ayoxxa.com/
+* EveryMatrix - https://everymatrix.com/
 * OP.pl - http://op.pl
 * LiteSolutions - http://www.litesolutions.es/
 * Dice - http://www.dice.com/
