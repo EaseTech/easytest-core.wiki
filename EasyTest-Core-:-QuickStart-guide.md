@@ -12,12 +12,8 @@ These are the steps you need to follow:
     
     @RunWith(DataDrivenTestRunner.class)
     @DataLoader(filePaths = { "org/example/data/testExcelData.xls" })
-    @Format(date='dd/MM/yyyy')
-    @Report
-    @Parallel(threads=5)
     public class TestExcelDataLoader{
     
-      @Duration(timeInMillis=1000)
       private ItemService itemService = new RealItemService();
 
     @Test
