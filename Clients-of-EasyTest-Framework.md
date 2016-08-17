@@ -1,4 +1,4 @@
-# EasyTest Clients
+# EasyTest Users
 
 This is an incomplete list of EasyTest Clients. If you do not find the name of your company on it, we strongly encourage you to list it here. It would help grow the community of EasyTest.
 Also, if you see the name of your company here and you believe it is not using EasyTest anymore, please mail to anujkumar@easetech.org . 
